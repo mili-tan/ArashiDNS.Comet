@@ -599,6 +599,16 @@ namespace ArashiDNS.Comet
                     answer = await QueryAsync(nsAddresses, quest.Name, quest.RecordType, isUdpFirst: true,
                         options: new DnsQueryOptions
                         {
+                            EDnsOptions = queryForAuth.EDnsOptions,
+                            IsEDnsEnabled = queryForAuth.IsEDnsEnabled,
+                            IsRecursionDesired = false
+                        }) ?? answer;
+
+                if (answer == null ||
+                    (answer.ReturnCode != ReturnCode.NoError && answer.ReturnCode != ReturnCode.NxDomain))
+                    answer = await QueryAsync(nsAddresses, quest.Name, quest.RecordType, isUdpFirst: false,
+                        options: new DnsQueryOptions
+                        {
                             IsRecursionDesired = false
                         }) ?? answer;
 
