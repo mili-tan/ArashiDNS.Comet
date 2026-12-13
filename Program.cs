@@ -596,7 +596,11 @@ namespace ArashiDNS.Comet
 
                 if (answer == null ||
                     (answer.ReturnCode != ReturnCode.NoError && answer.ReturnCode != ReturnCode.NxDomain))
-                    answer = await QueryAsync(nsAddresses, quest.Name, quest.RecordType, isUdpFirst: true) ?? answer;
+                    answer = await QueryAsync(nsAddresses, quest.Name, quest.RecordType, isUdpFirst: true,
+                        options: new DnsQueryOptions
+                        {
+                            IsRecursionDesired = false
+                        }) ?? answer;
 
                 if (answer is { AnswerRecords.Count: 0 } &&
                     answer.AuthorityRecords.Any(x => x.RecordType == RecordType.Ns) &&
