@@ -458,7 +458,7 @@ namespace ArashiDNS.Comet
 
             if (nsAnswer != null)
             {
-                var ttl = Math.Min(nsAnswer.AnswerRecords.Count > 0
+                var ttl = Math.Max(nsAnswer.AnswerRecords.Count > 0
                     ? nsAnswer.AnswerRecords.Min(r => r.TimeToLive)
                     : (nsAnswer.AuthorityRecords.Count > 0
                         ? nsAnswer.AuthorityRecords.Min(r => r.TimeToLive)
@@ -491,7 +491,7 @@ namespace ArashiDNS.Comet
 
             if (nsAnswer != null)
             {
-                var ttl = Math.Min(nsAnswer.AnswerRecords.Count > 0
+                var ttl = Math.Max(nsAnswer.AnswerRecords.Count > 0
                     ? nsAnswer.AnswerRecords.Min(r => r.TimeToLive)
                     : (nsAnswer.AuthorityRecords.Count > 0
                         ? nsAnswer.AuthorityRecords.Min(r => r.TimeToLive)
@@ -603,7 +603,7 @@ namespace ArashiDNS.Comet
                     answer.AuthorityRecords.FirstOrDefault(x => x.RecordType == RecordType.Ns)!.Name.LabelCount > 1)
                 {
                     var nsCacheMsg = query.CreateResponseInstance();
-                    var ttl = DateTime.UtcNow.AddSeconds(Math.Min(answer.AuthorityRecords.Count > 0
+                    var ttl = DateTime.UtcNow.AddSeconds(Math.Max(answer.AuthorityRecords.Count > 0
                         ? answer.AuthorityRecords.Min(r => r.TimeToLive)
                         : 300, MinNsTTL));
                     nsCacheMsg.AnswerRecords.AddRange(
